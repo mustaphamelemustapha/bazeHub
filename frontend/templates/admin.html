@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Admin{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Admin Dashboard</h1>
+  <p>Monitor platform activity, resolve reports, and manage listing status.</p>
+</section>
+
+<section id="adminGate" class="panel admin-gate">
+  <p class="muted-text">Checking admin access...</p>
+</section>
+
+<section id="adminContent" class="content-grid" hidden>
+  <article class="panel">
+    <h2>Platform Metrics</h2>
+    <div id="metricsGrid" class="metrics-grid"></div>
+  </article>
+
+  <section class="content-grid two-col admin-split">
+    <article class="panel">
+      <h2>Reports Queue</h2>
+      <div id="reportsList" class="compact-list"></div>
+    </article>
+
+    <article class="panel">
+      <h2>Listing Moderation</h2>
+      <form id="adminListingSearch" class="admin-search">
+        <input name="search" type="text" placeholder="Search active listings" />
+        <button type="submit" class="btn">Search</button>
+        <button id="clearAdminSearch" type="button" class="btn ghost">Clear</button>
+      </form>
+      <div id="adminListings" class="compact-list"></div>
+    </article>
+  </section>
+</section>
+{% endblock %}

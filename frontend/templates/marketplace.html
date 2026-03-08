@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Marketplace{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Marketplace</h1>
+  <p>Find listings and post what you want to sell.</p>
+</section>
+
+<section class="content-grid two-col">
+  <article class="panel">
+    <h2>Search Listings</h2>
+    <form id="searchForm" class="search-grid">
+      <input name="search" type="text" placeholder="Search title/description" />
+      <input name="category" type="text" placeholder="Category" />
+      <input name="min_price" type="number" min="0" placeholder="Min price" />
+      <input name="max_price" type="number" min="0" placeholder="Max price" />
+      <button type="submit" class="btn">Search</button>
+      <button type="button" id="clearSearch" class="btn ghost">Clear</button>
+    </form>
+    <div id="listings" class="cards-grid"></div>
+  </article>
+
+  <article class="panel">
+    <h2>Post Listing</h2>
+    <form id="listingForm" class="stacked-form">
+      <label>Title <input type="text" name="title" required /></label>
+      <label>Description <textarea name="description" rows="3" required></textarea></label>
+      <label>Category <input type="text" name="category" required /></label>
+      <label>Condition <input type="text" name="item_condition" placeholder="new/used" required /></label>
+      <label>Price (NGN) <input type="number" name="price" min="1" required /></label>
+      <label>Location <input type="text" name="location" required /></label>
+      <label>Images (up to 8)
+        <input type="file" name="images" accept="image/*" multiple />
+      </label>
+      <button type="submit" class="btn">Post Listing</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

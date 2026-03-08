@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Listing Detail{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Listing Detail</h1>
+  <p>Full information about this item and seller.</p>
+</section>
+
+<section class="content-grid">
+  <article class="panel listing-detail" data-listing-id="{{ listing_id }}" id="listingDetailPanel">
+    <p class="muted-text">Loading listing...</p>
+  </article>
+</section>
+{% endblock %}

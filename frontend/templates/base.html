@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}BazeHub Marketplace{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-wrap">
+      <a href="/" class="logo">BazeHub</a>
+      <span class="school-tag">Baze University</span>
+    </div>
+    <nav class="main-nav">
+      <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+      <a href="/account" class="{% if active_page == 'account' %}active{% endif %}">Account</a>
+      <a href="/marketplace" class="{% if active_page == 'marketplace' %}active{% endif %}">Marketplace</a>
+      <a href="/favorites" class="{% if active_page == 'favorites' %}active{% endif %}">Favorites</a>
+      <a href="/chats" class="{% if active_page == 'chats' %}active{% endif %}">Chats</a>
+      <a href="/admin" class="{% if active_page == 'admin' %}active{% endif %}">Admin</a>
+    </nav>
+    <div id="authStatus" class="auth-chip">Not signed in</div>
+  </header>
+
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/static/js/common.js"></script>
+  {% if page_script %}
+  <script src="/static/js/{{ page_script }}"></script>
+  {% endif %}
+</body>
+</html>

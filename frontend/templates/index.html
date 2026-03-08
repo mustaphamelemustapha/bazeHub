@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Student Marketplace Platform</p>
+    <h1>BazeHub Marketplace</h1>
+    <p class="lead">
+      A cleaner campus trade experience for students to buy, sell, and connect securely.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="/marketplace">Browse Listings</a>
+      <a class="btn ghost" href="/account">Create Account</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <article>
+      <h3>Sell Faster</h3>
+      <p>Post items, set prices, and chat with interested buyers quickly.</p>
+    </article>
+    <article>
+      <h3>Stay Organized</h3>
+      <p>Keep favorites, chats, and listings in dedicated pages.</p>
+    </article>
+    <article>
+      <h3>Safety First</h3>
+      <p>Report abuse and moderate through built-in admin tools.</p>
+    </article>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <a href="/account" class="panel-link">
+    <h2>Account Center</h2>
+    <p>Register, login, and manage your identity.</p>
+  </a>
+  <a href="/marketplace" class="panel-link">
+    <h2>Marketplace</h2>
+    <p>Search products, filter by price/category, post listings.</p>
+  </a>
+  <a href="/favorites" class="panel-link">
+    <h2>Favorites</h2>
+    <p>Track saved items you may buy later.</p>
+  </a>
+  <a href="/chats" class="panel-link">
+    <h2>Messages</h2>
+    <p>Continue buyer-seller conversations in one place.</p>
+  </a>
+</section>
+{% endblock %}

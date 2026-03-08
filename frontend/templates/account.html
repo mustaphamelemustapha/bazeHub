@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Account{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Account Center</h1>
+  <p>Register or login to start trading on BazeHub.</p>
+</section>
+
+<section class="content-grid two-col">
+  <article class="panel">
+    <h2>Create Account</h2>
+    <form id="registerForm" class="stacked-form">
+      <label>Full Name <input type="text" name="full_name" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" minlength="8" required /></label>
+      <label>Department <input type="text" name="department" /></label>
+      <label>Level <input type="text" name="level" /></label>
+      <button type="submit" class="btn">Register</button>
+    </form>
+  </article>
+
+  <article class="panel">
+    <h2>Sign In</h2>
+    <form id="loginForm" class="stacked-form">
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <div class="row-actions">
+        <button type="submit" class="btn">Login</button>
+        <button type="button" id="logoutBtn" class="btn ghost">Logout</button>
+      </div>
+    </form>
+
+    <div class="info-card">
+      <h3>Current Profile</h3>
+      <div id="mePanel" class="muted-text">Not signed in.</div>
+    </div>
+  </article>
+</section>
+{% endblock %}

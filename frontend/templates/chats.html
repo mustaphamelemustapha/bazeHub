@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Chats{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Chats</h1>
+  <p>Continue conversations with buyers and sellers.</p>
+</section>
+
+<section class="content-grid two-col chat-split">
+  <article class="panel">
+    <h2>Conversation List</h2>
+    <div id="chatList" class="compact-list"></div>
+  </article>
+
+  <article class="panel">
+    <h2>Messages</h2>
+    <div id="messageList" class="message-list"></div>
+    <form id="messageForm" class="message-form">
+      <input type="text" name="body" placeholder="Write a message" required />
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </article>
+</section>
+{% endblock %}
