@@ -48,7 +48,11 @@ def auth_required(fn: Callable):
 
         with db_cursor() as cur:
             cur.execute(
-                "SELECT id, full_name, email, department, level, is_admin FROM users WHERE id = ?",
+                """
+                SELECT id, full_name, email, department, level, avatar_url, seller_bio, is_admin
+                FROM users
+                WHERE id = ?
+                """,
                 (user_id,),
             )
             row = cur.fetchone()

@@ -5,6 +5,8 @@ const reportsListEl = document.getElementById('reportsList');
 const adminListingsEl = document.getElementById('adminListings');
 const adminListingSearchEl = document.getElementById('adminListingSearch');
 const clearAdminSearchEl = document.getElementById('clearAdminSearch');
+const adminOffersEl = document.getElementById('adminOffers');
+const adminTransactionsEl = document.getElementById('adminTransactions');
 
 function showGate(message, asError = false) {
   adminGateEl.innerHTML = `<p class="${asError ? 'danger-text' : 'muted-text'}">${message}</p>`;
@@ -80,6 +82,7 @@ function listingRow(listing) {
     <div class="admin-actions">
       <select>
         <option value="active" ${listing.status === 'active' ? 'selected' : ''}>active</option>
+        <option value="reserved" ${listing.status === 'reserved' ? 'selected' : ''}>reserved</option>
         <option value="sold" ${listing.status === 'sold' ? 'selected' : ''}>sold</option>
         <option value="archived" ${listing.status === 'archived' ? 'selected' : ''}>archived</option>
       </select>
@@ -103,6 +106,32 @@ function listingRow(listing) {
     }
   });
 
+  return row;
+}
+
+function offerRow(offer) {
+  const row = document.createElement('article');
+  row.className = 'compact-item admin-row';
+  row.innerHTML = `
+    <div>
+      <strong>Offer #${offer.id} • ${offer.listing_title}</strong>
+      <p>${window.BazeHub.formatMoney(offer.offered_price)} • ${offer.status}</p>
+      <small>Buyer: ${offer.buyer_name} • Seller: ${offer.seller_name}</small>
+    </div>
+  `;
+  return row;
+}
+
+function transactionRow(transaction) {
+  const row = document.createElement('article');
+  row.className = 'compact-item admin-row';
+  row.innerHTML = `
+    <div>
+      <strong>Transaction #${transaction.id} • ${transaction.listing_title}</strong>
+      <p>${window.BazeHub.formatMoney(transaction.final_price)} • ${transaction.status}</p>
+      <small>Buyer: ${transaction.buyer_name} • Seller: ${transaction.seller_name}</small>
+    </div>
+  `;
   return row;
 }
 
@@ -141,6 +170,32 @@ async function loadListings(search = '') {
   result.listings.forEach((listing) => adminListingsEl.appendChild(listingRow(listing)));
 }
 
+async function loadOffers() {
+  if (!adminOffersEl) return;
+  const result = await window.BazeHub.api('/admin/offers');
+  adminOffersEl.innerHTML = '';
+
+  if (!result.offers.length) {
+    adminOffersEl.innerHTML = '<p class="muted-text">No offers found.</p>';
+    return;
+  }
+
+  result.offers.slice(0, 15).forEach((offer) => adminOffersEl.appendChild(offerRow(offer)));
+}
+
+async function loadTransactions() {
+  if (!adminTransactionsEl) return;
+  const result = await window.BazeHub.api('/admin/transactions');
+  adminTransactionsEl.innerHTML = '';
+
+  if (!result.transactions.length) {
+    adminTransactionsEl.innerHTML = '<p class="muted-text">No transactions yet.</p>';
+    return;
+  }
+
+  result.transactions.slice(0, 15).forEach((tx) => adminTransactionsEl.appendChild(transactionRow(tx)));
+}
+
 window.BazeHub.onReady(async () => {
   const user = window.BazeHub.state.user;
   if (!user) {
@@ -157,7 +212,7 @@ window.BazeHub.onReady(async () => {
   adminContentEl.hidden = false;
 
   try {
-    await Promise.all([loadMetrics(), loadReports(), loadListings()]);
+    await Promise.all([loadMetrics(), loadReports(), loadListings(), loadOffers(), loadTransactions()]);
     showGate('Admin tools ready.');
   } catch (error) {
     showGate(error.message, true);

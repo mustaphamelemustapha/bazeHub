@@ -3,19 +3,20 @@
 BazeHub is a campus marketplace MVP for Baze University students.
 
 ## Stack
-- Backend: Flask + SQLite
+- Backend: Flask + SQLite/PostgreSQL
 - Frontend: Plain HTML/CSS/JavaScript (served by Flask)
 - Tests: Pytest
 
 ## Core Features Implemented
 - User registration/login with JWT auth
 - Baze-domain email verification on signup
-- User profile lookup (`/api/auth/me`)
+- User profile lookup/update with avatar, seller bio, trust badge (`/api/auth/me`, `/api/profile`)
 - Listing creation, update, status changes, and search/filter
 - Dedicated listing detail page
 - Listing media uploads (multi-image) with gallery on detail page
 - Favorites save/remove/list
 - Chat creation and messaging
+- In-app notifications (messages, reports, status updates)
 - Report system for listings/messages/users
 - Admin reports moderation + platform metrics
 - Admin dashboard UI (`/admin`) for moderation workflow
@@ -32,6 +33,7 @@ BazeHub is a campus marketplace MVP for Baze University students.
 - `frontend/static/js/marketplace.js`: marketplace page logic
 - `frontend/static/js/favorites.js`: favorites page logic
 - `frontend/static/js/chats.js`: chats page logic
+- `frontend/static/js/notifications.js`: notifications page logic
 - `frontend/static/js/admin.js`: admin dashboard logic
 - `tests/test_api.py`: API regression tests
 
@@ -41,6 +43,42 @@ cd /Users/mustaphamelemustapha/Desktop/BazeHub
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+## Database Configuration
+- Local default (no env set): SQLite file at `backend/bazehub.db`
+- Production recommended: PostgreSQL via `DATABASE_URL`
+
+Example:
+```bash
+export DATABASE_URL=\"postgresql://USER:PASSWORD@HOST:5432/DBNAME\"
+python3.11 run.py
+```
+
+## SQLite -> PostgreSQL Migration (One-Time)
+Use this when moving existing local SQLite data into PostgreSQL.
+
+1. Preview migration counts only:
+```bash
+python3.11 scripts/migrate_sqlite_to_postgres.py \
+  --sqlite-path backend/bazehub.db \
+  --postgres-url \"postgresql://USER:PASSWORD@HOST:5432/DBNAME\" \
+  --dry-run
+```
+
+2. Run migration into an empty PostgreSQL DB:
+```bash
+python3.11 scripts/migrate_sqlite_to_postgres.py \
+  --sqlite-path backend/bazehub.db \
+  --postgres-url \"postgresql://USER:PASSWORD@HOST:5432/DBNAME\"
+```
+
+3. Replace existing PostgreSQL data:
+```bash
+python3.11 scripts/migrate_sqlite_to_postgres.py \
+  --sqlite-path backend/bazehub.db \
+  --postgres-url \"postgresql://USER:PASSWORD@HOST:5432/DBNAME\" \
+  --clear-target
 ```
 
 ## Run App
@@ -67,11 +105,42 @@ Demo admin:
 python3.11 -m pytest -q
 ```
 
+## Deploy To Vercel
+1. Install/login once:
+```bash
+npm i -g vercel
+vercel login
+```
+2. Deploy preview:
+```bash
+vercel
+```
+3. Deploy production:
+```bash
+vercel --prod
+```
+
+Cloudinary environment variables (required for image uploads on Vercel):
+```bash
+npx vercel env add CLOUDINARY_CLOUD_NAME production
+npx vercel env add CLOUDINARY_API_KEY production
+npx vercel env add CLOUDINARY_API_SECRET production
+# optional:
+npx vercel env add CLOUDINARY_FOLDER production
+```
+
+Important deployment notes:
+- Vercel serverless filesystem is ephemeral. For production persistence, set `DATABASE_URL` to PostgreSQL.
+- If `DATABASE_URL` is not set, app falls back to SQLite at `/tmp/bazehub.db` on Vercel (demo only).
+- Listing image uploads on Vercel require Cloudinary env vars (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`).
+- Set `BAZEHUB_JWT_SECRET` in Vercel project environment variables.
+
 ## API Summary
 - Auth:
   - `POST /api/auth/register`
   - `POST /api/auth/login`
   - `GET /api/auth/me`
+  - `PATCH /api/profile`
 - Listings:
   - `GET /api/listings`
   - `GET /api/listings/<id>`
@@ -88,6 +157,10 @@ python3.11 -m pytest -q
   - `GET /api/chats`
   - `GET /api/chats/<chat_id>/messages`
   - `POST /api/chats/<chat_id>/messages`
+- Notifications:
+  - `GET /api/notifications`
+  - `PATCH /api/notifications/<id>/read`
+  - `PATCH /api/notifications/read-all`
 - Reports/Admin:
   - `POST /api/reports`
   - `GET /api/admin/reports`
@@ -102,4 +175,5 @@ python3.11 -m pytest -q
 - `/listing/<id>`
 - `/favorites`
 - `/chats`
+- `/notifications`
 - `/admin`

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Notifications{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Notifications</h1>
+  <p>Track messages, reports, and listing updates.</p>
+</section>
+
+<section class="content-grid">
+  <article class="panel">
+    <div class="notif-header">
+      <h2>Your Activity Feed</h2>
+      <button id="markAllReadBtn" type="button" class="btn ghost">Mark all as read</button>
+    </div>
+    <div id="notifMeta" class="muted-text"></div>
+    <div id="notificationsList" class="compact-list"></div>
+  </article>
+</section>
+{% endblock %}

@@ -15,7 +15,7 @@ function listingCard(listing) {
     <div class="price">${window.BazeHub.formatMoney(listing.price)}</div>
     <p>${listing.description}</p>
     <small>${listing.category} • ${listing.item_condition} • ${listing.location}</small>
-    <small>Seller: ${listing.seller_name}</small>
+    <small>Seller: ${listing.seller_name} • ${listing.seller_trust_badge || 'New User'}</small>
     <div class="actions">
       <button type="button" class="btn" data-action="favorite">Save</button>
       <button type="button" class="btn ghost" data-action="chat">Chat Seller</button>
@@ -140,17 +140,26 @@ window.BazeHub.onReady(() => {
         body: JSON.stringify(payload),
       });
 
+      let uploadWarning = '';
       if (selectedImages.length > 0) {
         const imageForm = new FormData();
         selectedImages.slice(0, 8).forEach((image) => imageForm.append('images', image));
-        await window.BazeHub.api(`/listings/${created.listing_id}/images`, {
-          method: 'POST',
-          body: imageForm,
-        });
+        try {
+          await window.BazeHub.api(`/listings/${created.listing_id}/images`, {
+            method: 'POST',
+            body: imageForm,
+          });
+        } catch (error) {
+          uploadWarning = error.message || 'Image upload failed';
+        }
       }
 
       listingForm.reset();
-      window.BazeHub.showToast('Listing posted successfully.');
+      if (uploadWarning) {
+        window.BazeHub.showToast(`Listing posted, but image upload failed: ${uploadWarning}`, true);
+      } else {
+        window.BazeHub.showToast('Listing posted successfully.');
+      }
       await loadListings();
     } catch (error) {
       window.BazeHub.showToast(error.message, true);

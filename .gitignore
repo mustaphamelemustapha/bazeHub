@@ -7,3 +7,4 @@ backend/bazehub.db
 node_modules/
 frontend/static/uploads/*
 !frontend/static/uploads/.gitkeep
+.vercel

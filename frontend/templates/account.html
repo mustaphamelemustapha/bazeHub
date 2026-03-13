@@ -36,6 +36,25 @@
       <h3>Current Profile</h3>
       <div id="mePanel" class="muted-text">Not signed in.</div>
     </div>
+
+    <div class="info-card">
+      <h3>Update Seller Profile</h3>
+      <form id="profileForm" class="stacked-form">
+        <label>Avatar URL
+          <input type="url" name="avatar_url" placeholder="https://example.com/avatar.jpg" />
+        </label>
+        <label>Seller Bio
+          <textarea name="seller_bio" rows="3" maxlength="280" placeholder="Short bio for buyers (max 280 chars)"></textarea>
+        </label>
+        <label>Department
+          <input type="text" name="department" />
+        </label>
+        <label>Level
+          <input type="text" name="level" />
+        </label>
+        <button type="submit" class="btn">Save Profile</button>
+      </form>
+    </div>
   </article>
 </section>
 {% endblock %}

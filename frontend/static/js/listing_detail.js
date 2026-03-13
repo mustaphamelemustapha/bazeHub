@@ -44,12 +44,16 @@ async function loadListingDetail() {
     </div>
     <div class="seller-card">
       <h3>Seller</h3>
+      ${listing.avatar_url ? `<img class="seller-avatar" src="${listing.avatar_url}" alt="${listing.seller_name}" />` : ''}
       <p><strong>${listing.seller_name}</strong></p>
       <p>${listing.department || 'N/A'} • ${listing.level || 'N/A'}</p>
+      <p>Badge: ${listing.seller_trust_badge || 'New User'}</p>
+      <p>${listing.seller_bio || 'No seller bio yet.'}</p>
       <p>${listing.seller_email}</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="saveBtn">Save</button>
+      <button type="button" class="btn" id="offerBtn">I'm Interested</button>
       <button type="button" class="btn ghost" id="chatBtn">Chat Seller</button>
       <button type="button" class="btn ghost" id="reportBtn">Report</button>
       <a class="btn ghost" href="/marketplace">Back to Marketplace</a>
@@ -99,6 +103,47 @@ async function loadListingDetail() {
         body: JSON.stringify({ listing_id: listing.id, seller_id: listing.seller_id }),
       });
       window.location.href = `/chats?chat_id=${created.chat_id}`;
+    } catch (error) {
+      window.BazeHub.showToast(error.message, true);
+    }
+  });
+
+  document.getElementById('offerBtn')?.addEventListener('click', async () => {
+    const user = window.BazeHub.state.user;
+    if (!user) {
+      window.BazeHub.showToast('Please login first.', true);
+      return;
+    }
+    if (user.id === listing.seller_id) {
+      window.BazeHub.showToast('This is your listing.', true);
+      return;
+    }
+    if (listing.status !== 'active') {
+      window.BazeHub.showToast('This listing is no longer active.', true);
+      return;
+    }
+
+    const offeredPrice = window.prompt('Offer price (NGN):', String(listing.price));
+    if (!offeredPrice) return;
+
+    const offeredValue = Number(offeredPrice);
+    if (!Number.isFinite(offeredValue) || offeredValue <= 0) {
+      window.BazeHub.showToast('Please enter a valid offer amount.', true);
+      return;
+    }
+
+    const message = window.prompt('Add a short message (optional):', '') || '';
+
+    try {
+      await window.BazeHub.api('/offers', {
+        method: 'POST',
+        body: JSON.stringify({
+          listing_id: listing.id,
+          offered_price: offeredValue,
+          message,
+        }),
+      });
+      window.BazeHub.showToast('Offer sent successfully.');
     } catch (error) {
       window.BazeHub.showToast(error.message, true);
     }

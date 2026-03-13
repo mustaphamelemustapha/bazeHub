@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}BazeHub | Orders & Offers{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Orders & Offers</h1>
+  <p>Manage offers you sent, offers on your listings, and completed sales.</p>
+</section>
+
+<section class="content-grid two-col">
+  <article class="panel">
+    <h2>Offers On Your Listings</h2>
+    <div id="incomingOffers" class="compact-list"></div>
+  </article>
+
+  <article class="panel">
+    <h2>Offers You Sent</h2>
+    <div id="outgoingOffers" class="compact-list"></div>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel">
+    <h2>Completed Transactions</h2>
+    <div id="transactionList" class="compact-list"></div>
+  </article>
+</section>
+{% endblock %}

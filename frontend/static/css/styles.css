@@ -383,6 +383,61 @@ button.ghost {
   padding: 0.65rem;
 }
 
+.offer-row {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.offer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.offer-price {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-pill.pending {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+.status-pill.accepted {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--brand);
+}
+
+.status-pill.countered {
+  background: rgba(29, 78, 216, 0.12);
+  color: #1d4ed8;
+}
+
+.status-pill.rejected,
+.status-pill.canceled {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--danger);
+}
+
+.status-pill.completed {
+  background: rgba(30, 64, 175, 0.12);
+  color: #1e40af;
+}
+
 .message-list {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -443,6 +498,14 @@ button.ghost {
   background: #fcfdff;
   display: grid;
   gap: 0.28rem;
+}
+
+.seller-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
 }
 
 .detail-gallery {
@@ -562,6 +625,43 @@ button.ghost {
   gap: 0.5rem;
 }
 
+.notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.notification-item.unread {
+  border-color: rgba(15, 118, 110, 0.45);
+  background: #f5fffc;
+}
+
+.notification-main {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.notification-main p {
+  color: #334155;
+}
+
+.notification-main small {
+  color: var(--muted);
+}
+
+.notification-actions {
+  min-width: 96px;
+}
+
 .toast {
   position: fixed;
   right: 1rem;
@@ -619,6 +719,10 @@ button.ghost {
 
   .admin-search {
     grid-template-columns: 1fr;
+  }
+
+  .notification-item {
+    flex-direction: column;
   }
 }
 
